@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundarban Blue Seafoods | Operations Management System</title>
+<style>
+  :root { --navy: #14263a; --navy2: #1d3550; --line: #dde3ea; --muted: #5b6b7b; --bg: #f3f5f8; --ink: #17212b; --accent: #1f5f99; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  aside { background: var(--navy); color: #c9d4df; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+  .brand { padding: 20px 20px 18px; border-bottom: 1px solid #24405e; }
+  .brand .mark { width: 34px; height: 34px; border-radius: 6px; background: #2b5d8f; color: #fff; display: grid; place-items: center; font-weight: 700; letter-spacing: .5px; margin-bottom: 10px; }
+  .brand b { color: #fff; display: block; font-size: 15px; } .brand span { font-size: 12px; color: #8fa3b8; }
+  .navgroup { padding: 14px 12px 0; } .navgroup p { margin: 0 8px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #6f86a0; }
+  .navgroup button { display: block; width: 100%; text-align: left; background: none; border: 0; color: #c9d4df; padding: 8px 10px; border-radius: 5px; font: inherit; cursor: pointer; }
+  .navgroup button:hover { background: var(--navy2); color: #fff; }
+  .navgroup button.on { background: #2b5d8f; color: #fff; font-weight: 600; }
+  .asidefoot { margin-top: auto; padding: 14px 20px; font-size: 12px; color: #6f86a0; border-top: 1px solid #24405e; }
+  .asidefoot button { background: none; border: 0; color: #8fa3b8; padding: 0; cursor: pointer; font: inherit; text-decoration: underline; }
+  .top { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 28px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 2; }
+  .top .crumb { font-size: 12px; color: var(--muted); } .top h1 { margin: 0; font-size: 19px; }
+  .user { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+  .bell { border: 1px solid var(--line); border-radius: 16px; padding: 3px 10px; background: #fff; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 12px; }
+  .user b { color: var(--ink); display: block; font-size: 13px; }
+  main { padding: 22px 28px 40px; max-width: 1280px; }
+  p.lead { margin: 0 0 18px; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  td:first-child, td b, td:nth-child(5) { white-space: nowrap; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi .t { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .v { font-size: 24px; font-weight: 650; margin: 4px 0 2px; } .kpi .s { font-size: 12px; color: var(--muted); }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 18px; overflow: hidden; }
+  .panel > header { padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .panel > header small { font-weight: 400; color: var(--muted); }
+  .panel .body { padding: 14px 16px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } .app { grid-template-columns: 1fr; } aside { position: static; height: auto; } }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 16px; border-bottom: 1px solid #edf0f4; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: #e7f4ec; color: #1d6b3b; } .b-warn { background: #fdf3e1; color: #8a5a00; } .b-bad { background: #fbe9e9; color: #a12222; } .b-mute { background: #eef1f5; color: var(--muted); }
+  .bad { color: #a12222; font-weight: 600; } .warn { color: #8a5a00; } .muted { color: var(--muted); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cfd8e2; border-radius: 5px; font: inherit; background: #fff; color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #b9d3ee; border-color: var(--accent); }
+  textarea { min-height: 300px; font-size: 13px; }
+  .btn { background: var(--accent); color: #fff; border: 0; border-radius: 5px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 12px; }
+  .btn:disabled { opacity: .55; cursor: wait; } .btn.sec { background: #fff; color: var(--accent); border: 1px solid #b9cfe5; }
+  .link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font: inherit; font-weight: 600; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 12px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .callout { border-left: 3px solid #d9a441; background: #fffaf0; padding: 8px 12px; margin-top: 12px; font-size: 13px; }
+  .chain { position: relative; margin: 4px 0 0 6px; }
+  .step { border-left: 2px solid #cfd8e2; padding: 2px 0 14px 18px; position: relative; }
+  .step:before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+  .step .h { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .answer { white-space: pre-wrap; background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-top: 12px; min-height: 48px; }
+  .chips button { border: 1px solid #cfd8e2; background: #fff; border-radius: 14px; padding: 4px 10px; margin: 8px 6px 0 0; cursor: pointer; font: inherit; font-size: 12px; color: var(--ink); }
+  .bar { height: 6px; background: #edf0f4; border-radius: 3px; overflow: hidden; margin-top: 4px; width: 120px; } .bar i { display: block; height: 100%; background: #7a93ab; }
+</style>
+<style>
+  /* Professional theme layer: tokens, cards, motion, charts */
+  :root { --navy: #0c2340; --navy2: #15355c; --line: #e4e7ec; --muted: #667085; --bg: #f5f7fa; --ink: #101828; --accent: #1f6fd1;
+    --good: #0aac23; --warn: #fbb315; --bad: #dc3c3d; --s1: #257de0; --s2: #f47230; --s3: #00b894; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 2px 6px rgba(16,24,40,.05); }
+  body { font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; }
+  aside { background: linear-gradient(180deg, #0c2340 0%, #0a1b31 100%); }
+  .brand .mark { background: linear-gradient(135deg, #2f80ed, #00b894); border-radius: 9px; box-shadow: 0 4px 12px rgba(47,128,237,.35); }
+  .navgroup button { transition: background .15s, color .15s, transform .15s; border-radius: 8px; }
+  .navgroup button:hover { transform: translateX(2px); }
+  .navgroup button.on { background: rgba(47,128,237,.22); box-shadow: inset 3px 0 0 #4c9aff; }
+  .top { backdrop-filter: saturate(1.4) blur(8px); background: rgba(255,255,255,.88); }
+  .top h1 { font-size: 21px; letter-spacing: -.01em; }
+  .avatar { background: linear-gradient(135deg, #1f6fd1, #0c2340); }
+  .bell { font-weight: 600; color: var(--ink); } .bell.hot { border-color: #f5c2c2; background: #fdecec; color: #b42318; }
+  main { max-width: 1400px; }
+  .kpi, .panel { border-radius: 12px; box-shadow: var(--shadow); border-color: var(--line); }
+  .kpi { position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .kpi:hover, .panel:hover { box-shadow: 0 6px 18px rgba(16,24,40,.08); } .kpi:hover { transform: translateY(-2px); }
+  .kpi:before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--s1); }
+  .kpi.k-warn:before { background: var(--warn); } .kpi.k-bad:before { background: var(--bad); } .kpi.k-good:before { background: var(--good); }
+  .kpi .v { font-size: 27px; letter-spacing: -.02em; } .kpi svg { position: absolute; right: 12px; bottom: 12px; opacity: .9; }
+  .panel > header { padding: 14px 18px; font-size: 14px; } .panel > header small { font-size: 12px; }
+  th { background: #f9fafb; font-size: 11.5px; } tr:hover td { background: #fafbfd; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; }
+  .badge:before { font-size: 10px; font-weight: 800; }
+  .b-ok:before { content: "✓"; } .b-warn:before { content: "!"; } .b-bad:before { content: "✕"; } .b-mute:before { content: "–"; }
+  .b-bad { animation: none; } .crit-pulse { animation: pulse 1.6s ease-in-out infinite; }
+  .btn { border-radius: 8px; box-shadow: 0 1px 2px rgba(16,24,40,.1); transition: transform .12s, box-shadow .12s, background .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(31,111,209,.25); background: #1a62bb; }
+  input, select, textarea { border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+  .grid3 { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; } @media (max-width: 1100px) { .grid3 { grid-template-columns: 1fr; } }
+  .chart { width: 100%; height: auto; display: block; } .chart text { font-size: 11px; fill: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .hb { display: grid; grid-template-columns: 92px 1fr 70px; align-items: center; gap: 10px; margin: 9px 0; font-size: 12.5px; }
+  .hb .track { position: relative; height: 10px; background: #eef1f5; border-radius: 5px; overflow: visible; }
+  .hb .fill { height: 100%; border-radius: 5px; background: var(--s1); transform-origin: left; }
+  .hb .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #344054; border-radius: 1px; }
+  .hb .val { text-align: right; font-weight: 600; }
+  .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .room { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+  .room:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,24,40,.08); }
+  .room .hd { display: flex; justify-content: space-between; align-items: start; } .room .hd b { font-size: 15px; } .room .hd span { font-size: 12px; color: var(--muted); display: block; }
+  .room .temp { font-size: 30px; font-weight: 650; letter-spacing: -.02em; margin: 6px 0 0; } .room .temp small { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .t-Warning { color: #b54708; } .t-Critical { color: #b42318; }
+  .room.off { background: repeating-linear-gradient(135deg, #fafbfc, #fafbfc 8px, #f3f5f8 8px, #f3f5f8 16px); }
+  .room .foot { display: flex; gap: 8px; margin-top: 10px; } .room .foot input { padding: 6px 8px; } .room .foot .btn { margin: 0; padding: 6px 12px; white-space: nowrap; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .live:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); animation: pulse 2s infinite; }
+  /* Motion: only when a page opens, never on every update */
+  .anim .kpi, .anim .panel, .anim .room { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .anim .kpis > :nth-child(2), .anim .rooms > :nth-child(2) { animation-delay: .05s } .anim .kpis > :nth-child(3), .anim .rooms > :nth-child(3) { animation-delay: .1s }
+  .anim .kpis > :nth-child(4), .anim .rooms > :nth-child(4) { animation-delay: .15s } .anim .kpis > :nth-child(5), .anim .rooms > :nth-child(5) { animation-delay: .2s }
+  .anim .kpis > :nth-child(6), .anim .rooms > :nth-child(6) { animation-delay: .25s }
+  .anim .fill { animation: growx 1s cubic-bezier(.2,.7,.2,1) .2s both; }
+  .anim .col { animation: growy .9s cubic-bezier(.2,.7,.2,1) .2s both; transform-box: fill-box; transform-origin: bottom; }
+  .anim .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s ease .15s forwards; }
+  .anim .donut { animation: spin .9s cubic-bezier(.2,.7,.2,1) both; transform-origin: center; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes growx { from { transform: scaleX(0); } } @keyframes growy { from { transform: scaleY(0); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } } @keyframes spin { from { transform: rotate(-90deg) scale(.85); opacity: 0; } }
+  @keyframes pulse { 50% { opacity: .45; } }
+  .alertpop { position: absolute; right: 0; top: 38px; width: 380px; max-height: 420px; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(16,24,40,.16); z-index: 20; animation: rise .2s ease both; color: var(--ink); }
+  .alertpop .h { padding: 12px 16px; font-weight: 600; border-bottom: 1px solid var(--line); }
+  .alertpop button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #f2f4f7; background: #fff; padding: 10px 16px; font: inherit; font-size: 13px; cursor: pointer; }
+  .alertpop button:hover { background: #f5f8fc; } .alertpop small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  /* Dark theme: its own steps, not an inverted light theme */
+  [data-theme="dark"] { color-scheme: dark; --bg: #0f141b; --ink: #e8edf3; --muted: #9aa6b4; --line: #263241; --accent: #4c9aff; --shadow: 0 1px 2px rgba(0,0,0,.4); }
+  [data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+  [data-theme="dark"] .top { background: rgba(21,28,37,.9); border-color: var(--line); }
+  [data-theme="dark"] .kpi, [data-theme="dark"] .panel, [data-theme="dark"] .room, [data-theme="dark"] .alertpop, [data-theme="dark"] .alertpop button { background: #161d27; border-color: var(--line); color: var(--ink); }
+  [data-theme="dark"] .alertpop button:hover, [data-theme="dark"] tr:hover td { background: #1c2532; }
+  [data-theme="dark"] .room.off { background: repeating-linear-gradient(135deg, #161d27, #161d27 8px, #1a222d 8px, #1a222d 16px); }
+  [data-theme="dark"] th { background: #1a222d; color: var(--muted); } [data-theme="dark"] th, [data-theme="dark"] td, [data-theme="dark"] .alertpop button { border-color: #222c39; }
+  [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: #0f141b; color: var(--ink); border-color: #334155; }
+  [data-theme="dark"] .answer { background: #0f141b; border-color: var(--line); } [data-theme="dark"] .callout { background: #2a2214; }
+  [data-theme="dark"] .hb .track { background: #263241; } [data-theme="dark"] .hb .mark { background: #e8edf3; }
+  [data-theme="dark"] .bell, [data-theme="dark"] .btn.sec, [data-theme="dark"] .theme { background: #161d27; color: var(--ink); border-color: var(--line); }
+  [data-theme="dark"] .bell.hot { background: #3a1517; color: #ff9b9b; border-color: #5c2427; }
+  [data-theme="dark"] .b-ok { background: #0f2e18; color: #5fd47a; } [data-theme="dark"] .b-warn { background: #33270b; color: #f5c451; }
+  [data-theme="dark"] .b-bad { background: #3a1517; color: #ff8a8a; } [data-theme="dark"] .b-mute { background: #222c39; color: var(--muted); }
+  [data-theme="dark"] .t-Warning, [data-theme="dark"] .warn { color: #f5c451; } [data-theme="dark"] .t-Critical, [data-theme="dark"] .bad { color: #ff8a8a; }
+  [data-theme="dark"] .user b, [data-theme="dark"] .legend b, [data-theme="dark"] .room .foot { color: var(--ink) !important; }
+  [data-theme="dark"] .chart line[stroke="#eaecf0"] { stroke: #263241; } [data-theme="dark"] .ctr { fill: #e8edf3 !important; }
+  [data-theme="dark"] .chips button { background: #161d27; color: var(--ink); border-color: var(--line); }
+  .theme { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 3px 10px; cursor: pointer; font: inherit; color: var(--ink); }
+  #tip { position: fixed; z-index: 50; pointer-events: none; background: #101828; color: #fff; font-size: 12.5px; padding: 7px 10px; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.25); white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+  #tip.on { opacity: 1; transform: none; } #tip b { font-weight: 650; }
+  [data-theme="dark"] #tip { background: #e8edf3; color: #101828; }
+  [data-tip] { cursor: default; } .chart .hit:hover { fill-opacity: 1; stroke: #fff; stroke-width: 2; r: 5; }
+  .chart rect.col { transition: opacity .15s; } .chart:hover rect.col { opacity: .55; } .chart rect.col:hover { opacity: 1; }
+  .donut circle { transition: stroke-width .15s, opacity .15s; cursor: pointer; } .donut:hover circle { opacity: .5; } .donut circle:hover { opacity: 1; stroke-width: 20; }
+  .hb { border-radius: 6px; transition: background .15s; padding: 2px 4px; margin-left: -4px; margin-right: -4px; } .hb:hover { background: rgba(37,125,224,.07); } .hb:hover .fill { filter: brightness(1.12); }
+  @media (prefers-reduced-motion: reduce) { *, *:before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="mark">SB</div><b>Sundarban Blue Seafoods</b><span>Operations Management System</span></div>
+    <div id="nav"></div>
+    <div class="asidefoot">Khulna, Bangladesh · v1.0<br><button onclick="resetData()">Reset data</button></div>
+  </aside>
+  <div>
+    <div class="top">
+      <div><div class="crumb" id="crumb"></div><h1 id="title"></h1></div>
+      <div class="user"><span id="today"></span><button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="Switch light or dark mode"></button><button class="btn" style="margin:0;padding:6px 14px" onclick="go('Ask AI')">✨ Ask AI</button><span style="position:relative"><button class="bell" id="bell" onclick="toggleAlerts(event)" aria-haspopup="true" style="cursor:pointer;font:inherit"></button><div id="alertpop" class="alertpop" hidden></div></span><div class="avatar">MR</div><div><b>Mr. Rahman</b>Managing Director</div></div>
+    </div>
+    <main id="main"></main>
+  </div>
+</div>
+
+<script src="/rules.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n).toLocaleString('en-US');
+const today = new Date().toISOString().slice(0, 10);
+const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+$('#today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+// ---------- Starting data ----------
+const SEED = {
+  vendors: [
+    { id: 'V01', name: 'Paikgacha Depot', type: 'Depot' },
+    { id: 'V02', name: 'Dacope Agent (Karim)', type: 'Agent' },
+    { id: 'V03', name: 'Rahim Aqua Farm', type: 'Farmer' },
+    { id: 'V04', name: 'Koyra Depot', type: 'Depot' },
+  ],
+  rooms: [
+    { id: 'CS1-R1', site: 'Cold Store 1', type: 'Raw material', capacityKg: 40000, usedKg: 22000, warning: 4, critical: 6, lastTemp: 2.1 },
+    { id: 'CS1-F1', site: 'Cold Store 1', type: 'Finished goods', capacityKg: 120000, usedKg: 104000, warning: -18, critical: -15, lastTemp: -21.0 },
+    { id: 'CS2-R1', site: 'Cold Store 2', type: 'Raw material', capacityKg: 30000, usedKg: 9000, warning: 4, critical: 6, lastTemp: 3.2 },
+    { id: 'CS2-F1', site: 'Cold Store 2', type: 'Finished goods', capacityKg: 100000, usedKg: 61000, warning: -18, critical: -15, lastTemp: -16.8 },
+    { id: 'CS3-F1', site: 'Cold Store 3', type: 'Finished goods', capacityKg: 80000, usedKg: 30000, warning: -18, critical: -15, lastTemp: -22.4 },
+    { id: 'DUM-F1', site: 'Dumuria', type: 'Finished goods', capacityKg: 150000, usedKg: 0, warning: -18, critical: -15, lastTemp: null, inactive: true },
+  ],
+  freeStock: [ { form: 'HLSO', grade: '16/20', kg: 2000, room: 'CS1-F1' } ],
+  lots: [
+    { id: 'L-1001', vendor: 'V01', farm: 'F-101 (Paikgacha, plot 7)', catchDate: '2026-12-17', collectionKg: 3200, factoryKg: 3170, tempC: 2.8, lab: 'Pass', status: 'Accepted', flags: [], room: 'CS1-R1' },
+    { id: 'L-1002', vendor: 'V02', farm: 'F-214 (Dacope)', catchDate: '2026-12-18', collectionKg: 2500, factoryKg: 2380, tempC: 8.2, lab: 'Pending', status: 'Rejected', flags: ['Short weight 4.8%', 'Temperature 8.2°C above 7°C'], room: '-' },
+    { id: 'L-1003', vendor: 'V03', farm: 'F-330 (Rahim Aqua Farm)', catchDate: '2026-12-18', collectionKg: 1800, factoryKg: 1790, tempC: 3.1, lab: 'Pass', status: 'Accepted', flags: [], room: 'CS1-R1' },
+  ],
+  batches: [ { id: 'B-2401', workOrder: 'WO-311', order: 'SO-2412', product: 'Black Tiger HLSO 16/20, block frozen 6 x 2 kg', lots: ['L-1001', 'L-1003'], date: '2026-12-19', shift: 'A', yieldPct: 63.8, stdYield: 65, qc: 'Released' } ],
+  cartons: [ { id: 'C-2401-0007', batch: 'B-2401', netKg: 12, shipment: 'SH-905, container MSKU 4410229, seal 88213' } ],
+  orders: [
+    { id: 'SO-2412', buyer: 'Kanto Foods Co. (Japan)', product: 'Black Tiger HLSO, 2 grades', kg: 12000, shippedKg: 6000, shipBy: '2026-12-28', status: 'Partially Shipped', risk: 'Lot 2 waiting for 1.4 t raw material' },
+    { id: 'SO-2413', buyer: 'Gulf Coast Seafood Inc. (USA)', product: 'Black Tiger PD, IQF', kg: 8000, shippedKg: 0, shipBy: '2027-01-20', status: 'In Production', risk: null },
+  ],
+  requirements: [],
+  approvals: [
+    { id: 'PR-77', item: 'Freezer compressor spare part', dept: 'Maintenance', bdt: 650000, waitingHrs: 30, approver: 'Managing Director' },
+    { id: 'BK-118', item: 'Raw booking, Koyra Depot, 21/25 at 3.5% above price band', dept: 'Procurement', bdt: 1850000, waitingHrs: 5, approver: 'Director' },
+  ],
+  spend: { committed: 4200000, paid: 3100000, budget: 5000000 },
+  alerts: [],
+};
+let S = JSON.parse(localStorage.getItem('sbs-state') || 'null') || structuredClone(SEED);
+function save() { localStorage.setItem('sbs-state', JSON.stringify(S)); }
+function resetData() { S = structuredClone(SEED); parsed = null; save(); render(); }
+function refreshRooms() { S.rooms.forEach(r => { r.tempStatus = r.inactive ? 'Not commissioned' : Rules.roomTempStatus(r, r.lastTemp); r.occStatus = r.inactive ? '-' : Rules.roomOccupancyStatus(r); }); }
+function badge(s) { const k = /Critical|Rejected|Full$|Fail/.test(s) ? 'bad' : /Warning|Review|Quarantine|Nearly|Pending|Awaiting|Partially/.test(s) ? 'warn' : /Not commissioned|-/.test(s) ? 'mute' : 'ok'; return `<span class="badge b-${k}">${s}</span>`; }
+const vendorName = id => (S.vendors.find(v => v.id === id) || {}).name || id;
+const alert_ = (text, to) => S.alerts.push({ time: now(), text, to });
+
+// ---------- Charts (hand-built SVG; hover shows values) ----------
+const COL = { s1: '#257de0', s2: '#f47230', s3: '#00b894', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d', grid: '#eaecf0' };
+function hist(r) { // temperature history for the room charts; new readings are appended
+  if (r.lastTemp === null) return [];
+  if (!r.hist) { const drift = r.tempStatus === 'Normal' ? 0 : 0.22; r.hist = Array.from({ length: 12 }, (_, i) => +(r.lastTemp - (11 - i) * drift + Math.sin(i * 1.7) * 0.2).toFixed(1)); r.hist[11] = r.lastTemp; }
+  return r.hist;
+}
+function lineChart(vals, { warning, critical, w = 300, h = 90, color = COL.s1 } = {}) {
+  if (!vals.length) return '';
+  const all = vals.concat([warning, critical].filter(v => v != null)); let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * .15 || 1; lo -= pad; hi += pad;
+  const x = i => 4 + i / (vals.length - 1) * (w - 70), y = v => 6 + (1 - (v - lo) / (hi - lo)) * (h - 12);
+  const lim = (v, c, n) => v == null ? '' : `<line x1="4" x2="${w - 66}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${w - 62}" y="${y(v) + 4}">${n} ${v}°</text>`;
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const last = vals[vals.length - 1];
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}">${lim(warning, COL.warn, 'warn')}${lim(critical, COL.bad, 'crit')}
+    <polygon points="${x(0)},${h} ${pts} ${x(vals.length - 1)},${h}" fill="${color}" opacity=".08"/>
+    <polyline class="draw" pathLength="1" points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${vals.map((v, i) => `<circle class="hit" cx="${x(i)}" cy="${y(v)}" r="9" fill="${color}" fill-opacity="0" data-tip="Reading ${i + 1} of ${vals.length}: <b>${v} °C</b>${warning != null ? ` · warning above ${warning} °C` : ''}"></circle>`).join('')}
+    <circle cx="${x(vals.length - 1)}" cy="${y(last)}" r="4" fill="${color}" stroke="#fff" stroke-width="2"/></svg>`;
+}
+function spark(vals, color = COL.s1) {
+  const w = 84, h = 28, lo = Math.min(...vals), hi = Math.max(...vals) || 1, x = i => i / (vals.length - 1) * w, y = v => h - 3 - (v - lo) / ((hi - lo) || 1) * (h - 6);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline class="draw" pathLength="1" points="${vals.map((v, i) => `${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+function hbars(items, { max, unit = '', marker } = {}) {
+  const m = max || Math.max(...items.map(i => i.value), 1);
+  return items.map(i => `<div class="hb" data-tip="<b>${i.label}</b>: ${i.text ?? fmt(i.value) + unit}${marker != null ? ` · limit ${marker}${unit}` : ''}"><span>${i.label}</span><div class="track"><div class="fill" style="width:${Math.min(100, i.value / m * 100)}%;background:${i.color || COL.s1}"></div>${marker != null ? `<div class="mark" style="left:${marker / m * 100}%" title="${marker}${unit} limit"></div>` : ''}</div><span class="val">${i.text ?? fmt(i.value) + unit}</span></div>`).join('');
+}
+function donut(items, center, sub) {
+  const total = items.reduce((a, i) => a + i.value, 0) || 1, R = 46, C = 2 * Math.PI * R; let off = 0;
+  const segs = items.filter(i => i.value).map(i => { const len = i.value / total * C; const s = `<circle r="${R}" cx="60" cy="60" fill="none" stroke="${i.color}" stroke-width="16" stroke-dasharray="${Math.max(0, len - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)" data-tip="${i.label}: <b>${i.value}</b> (${Math.round(i.value / total * 100)}%)"></circle>`; off += len; return s; }).join('');
+  return `<div style="display:flex;align-items:center;gap:22px"><svg width="140" height="140" viewBox="0 0 120 120"><g class="donut">${segs}</g><text x="60" y="58" text-anchor="middle" class="ctr" style="font-size:22px;font-weight:650;fill:#101828">${center}</text><text x="60" y="75" text-anchor="middle" style="font-size:10px;fill:#667085">${sub}</text></svg>
+    <div class="legend" style="flex-direction:column;margin:0">${items.map(i => `<span><i style="background:${i.color}"></i>${i.label} <b style="color:#101828">${i.value}</b></span>`).join('')}</div></div>`;
+}
+function columns(cats, series, unit = ' kg') {
+  const w = 420, h = 170, b = 24, max = Math.max(...cats.map((_, ci) => series.reduce((a, s) => a + s.values[ci], 0)), 1), bw = Math.min(46, (w - 20) / cats.length * .55);
+  const y = v => (h - b - 10) * v / max;
+  const grid = [0, .5, 1].map(f => `<line x1="0" x2="${w}" y1="${h - b - y(max * f)}" y2="${h - b - y(max * f)}" stroke="${COL.grid}"/><text x="0" y="${h - b - y(max * f) - 3}">${fmt(max * f)}</text>`).join('');
+  const bars = cats.map((c, ci) => { let base = h - b; const cx = 30 + (ci + .5) * (w - 30) / cats.length; return series.map(s => { const hh = y(s.values[ci]); base -= hh; return hh ? `<rect class="col" x="${cx - bw / 2}" y="${base + 1}" width="${bw}" height="${Math.max(0, hh - 2)}" rx="3" fill="${s.color}" data-tip="<b>${c}</b> · ${s.name}: <b>${fmt(s.values[ci])}${unit}</b>"></rect>` : ''; }).join('') + `<text x="${cx}" y="${h - 6}" text-anchor="middle">${c}</text>`; }).join('');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}">${grid}${bars}</svg><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+}
+
+// ---------- Navigation ----------
+const VIEWS = [
+  { group: 'Overview', name: 'Dashboard', fn: dashboard, lead: '' },
+  { group: 'Sales', name: 'Buyer Orders', fn: orderView },
+  { group: 'Quality', name: 'Receiving & QC', fn: receivingView },
+  { group: 'Warehouse', name: 'Cold Rooms', fn: roomsView },
+  { group: 'Compliance', name: 'Traceability', fn: traceView },
+  { group: 'Assistant', name: 'Ask AI', fn: askView },
+];
+let current = 'Dashboard';
+function render() {
+  refreshRooms();
+  const groups = [...new Set(VIEWS.map(v => v.group))];
+  $('#nav').innerHTML = groups.map(g => `<div class="navgroup"><p>${g}</p>${VIEWS.filter(v => v.group === g).map(v => `<button class="${v.name === current ? 'on' : ''}" onclick="go('${v.name}')">${v.name}</button>`).join('')}</div>`).join('');
+  const v = VIEWS.find(x => x.name === current);
+  $('#crumb').textContent = v.group; $('#title').textContent = v.name;
+  const nAlerts = S.alerts.length + S.rooms.filter(r => /Warning|Critical/.test(r.tempStatus)).length;
+  $('#bell').textContent = `🔔 ${nAlerts} alert${nAlerts === 1 ? '' : 's'}`; $('#bell').classList.toggle('hot', nAlerts > 0);
+  $('#main').innerHTML = v.fn();
+}
+// Tooltip for every chart mark with data-tip (follows the cursor, works on touch too)
+const tip = Object.assign(document.createElement('div'), { id: 'tip' }); document.body.appendChild(tip);
+function showTip(e) {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.classList.remove('on'); return; }
+  tip.innerHTML = t.dataset.tip; tip.classList.add('on');
+  const x = e.clientX ?? e.touches?.[0]?.clientX, y = e.clientY ?? e.touches?.[0]?.clientY, w = tip.offsetWidth;
+  tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2)) + 'px'; tip.style.top = (y - tip.offsetHeight - 12) + 'px';
+}
+document.addEventListener('mousemove', showTip); document.addEventListener('touchstart', showTip, { passive: true });
+document.addEventListener('mouseleave', () => tip.classList.remove('on'));
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t; localStorage.setItem('sbs-theme', t);
+  const b = $('#themeBtn'); if (b) b.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+}
+function toggleTheme() { applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+applyTheme(localStorage.getItem('sbs-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+function allAlerts() {
+  const rooms = S.rooms.filter(r => /Warning|Critical/.test(r.tempStatus)).map(r => ({ time: 'Now', text: `${r.tempStatus} temperature in ${r.id}: ${r.lastTemp} °C`, to: 'Warehouse Manager, Maintenance', view: 'Cold Rooms', crit: r.tempStatus === 'Critical' }));
+  const kept = S.alerts.slice().reverse().map(a => ({ ...a, view: /Lot|weight/i.test(a.text) ? 'Receiving & QC' : /requirement/i.test(a.text) ? 'Dashboard' : /temperature/i.test(a.text) ? 'Cold Rooms' : 'Dashboard', crit: /Critical|rejected/i.test(a.text) }));
+  return rooms.concat(kept);
+}
+function toggleAlerts(e) {
+  e.stopPropagation(); const p = $('#alertpop');
+  if (!p.hidden) { p.hidden = true; return; }
+  const list = allAlerts();
+  p.innerHTML = `<div class="h">Alerts (${list.length})</div>` + (list.length ? list.map(a => `<button onclick="$('#alertpop').hidden=true;go('${a.view}')">${a.crit ? '🔴' : '🟠'} ${a.text}<small>${a.time} · notified ${a.to}</small></button>`).join('') : '<div class="body muted" style="padding:14px 16px">No alerts. Everything is within limits.</div>');
+  p.hidden = false;
+}
+document.addEventListener('click', e => { const p = $('#alertpop'); if (p && !p.hidden && !p.contains(e.target)) p.hidden = true; });
+function go(k) { current = k; render(); window.scrollTo(0, 0); const m = $('#main'); m.classList.add('anim'); setTimeout(() => m.classList.remove('anim'), 1600); }
+function table(head, rows) { return `<table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`; }
+const panel = (title, body, sub = '', padded = false) => `<div class="panel"><header>${title}<small>${sub}</small></header>${padded ? `<div class="body">${body}</div>` : body}</div>`;
+
+// ---------- Dashboard ----------
+function dashboard() {
+  const risky = S.orders.filter(o => o.risk);
+  const roomsBad = S.rooms.filter(r => !r.inactive && (r.tempStatus !== 'Normal' || r.occStatus !== 'Available'));
+  const received = S.lots.reduce((a, l) => a + l.factoryKg, 0);
+  const rejected = S.lots.filter(l => l.status === 'Rejected');
+  const short = S.lots.filter(l => l.flags.some(f => f.startsWith('Short')));
+  const rawKg = S.rooms.filter(r => r.type === 'Raw material').reduce((a, r) => a + r.usedKg, 0);
+  const fgKg = S.rooms.filter(r => r.type === 'Finished goods').reduce((a, r) => a + r.usedKg, 0);
+  const stuck = S.approvals.filter(a => a.waitingHrs > 24).length + S.lots.filter(l => /Quarantine|Review/.test(l.status)).length;
+  const active = S.rooms.filter(r => !r.inactive);
+  const statusCount = s => S.orders.filter(o => o.status === s).length;
+  const vend = S.vendors.map(v => { const ls = S.lots.filter(l => l.vendor === v.id); return { name: v.name.split(' ')[0], ok: ls.filter(l => l.status !== 'Rejected').reduce((a, l) => a + l.factoryKg, 0), bad: ls.filter(l => l.status === 'Rejected').reduce((a, l) => a + l.factoryKg, 0) }; });
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><p class="lead" style="margin:0">Good day, Mr. Rahman. Here is the position across sales, stock, cold rooms and spending.</p><span class="live">Live · updated ${now()}</span></div>
+  <div class="kpis">
+    <div class="kpi ${risky.length ? 'k-warn' : 'k-good'}" onclick="go('Buyer Orders')" style="cursor:pointer"><div class="t">Open orders</div><div class="v">${S.orders.length}</div><div class="s ${risky.length ? 'warn' : ''}">${risky.length} at risk</div>${spark([3, 4, 3, 5, 4, 6, S.orders.length + 3])}</div>
+    <div class="kpi ${stuck ? 'k-warn' : 'k-good'}"><div class="t">Needs action</div><div class="v">${stuck}</div><div class="s">Approvals over 24 h, lots on hold</div></div>
+    <div class="kpi" onclick="go('Cold Rooms')" style="cursor:pointer"><div class="t">Stock on hand</div><div class="v">${fmt((rawKg + fgKg) / 1000)} t</div><div class="s">Raw ${fmt(rawKg / 1000)} t · Finished ${fmt(fgKg / 1000)} t</div>${spark([190, 205, 198, 214, 222, 218, (rawKg + fgKg) / 1000], COL.s3)}</div>
+    <div class="kpi ${roomsBad.some(r => r.tempStatus === 'Critical') ? 'k-bad' : roomsBad.length ? 'k-warn' : 'k-good'}" onclick="go('Cold Rooms')" style="cursor:pointer"><div class="t">Cold rooms</div><div class="v ${roomsBad.length ? 'bad' : ''}">${roomsBad.length ? roomsBad.length + ' alerts' : 'Normal'}</div><div class="s">${active.length} active rooms · 4 sites</div></div>
+    <div class="kpi"><div class="t">Spend this month</div><div class="v">BDT ${(S.spend.committed / 1e6).toFixed(2)}M</div><div class="s">${Math.round(S.spend.committed / S.spend.budget * 100)}% of budget · paid ${(S.spend.paid / 1e6).toFixed(2)}M</div>${spark([0.6, 1.1, 1.8, 2.4, 3.0, 3.7, S.spend.committed / 1e6], COL.s2)}</div>
+    <div class="kpi ${rejected.length ? 'k-warn' : 'k-good'}" onclick="go('Receiving & QC')" style="cursor:pointer"><div class="t">Received this week</div><div class="v">${fmt(received / 1000, 1)} t</div><div class="s">${rejected.length} rejected · ${short.length} short weight</div></div>
+  </div>
+  <div class="grid3">
+    ${panel('Orders by status', `<div class="body">${donut([
+      { label: 'In production', value: statusCount('In Production'), color: COL.s1 },
+      { label: 'Awaiting raw material', value: statusCount('Awaiting Raw Material'), color: COL.s2 },
+      { label: 'Partially shipped', value: statusCount('Partially Shipped'), color: COL.s3 },
+      { label: 'Confirmed', value: statusCount('Confirmed'), color: '#6a4ce2' }], S.orders.length, 'open orders')}
+      <div style="margin-top:14px">${hbars(S.orders.map(o => ({ label: o.id, value: o.shippedKg / o.kg * 100, text: Math.round(o.shippedKg / o.kg * 100) + '% shipped', color: o.risk ? COL.warn : COL.s1 })), { max: 100 })}</div></div>`, 'Shipped share per order')}
+    ${panel('Raw material received by vendor', `<div class="body">${columns(vend.map(v => v.name), [{ name: 'Accepted kg', color: COL.s1, values: vend.map(v => v.ok) }, { name: 'Rejected kg', color: COL.s2, values: vend.map(v => v.bad) }])}</div>`, 'This week')}
+    ${panel('Cold-room occupancy', `<div class="body">${hbars(active.map(r => ({ label: r.id, value: Math.round(r.usedKg / r.capacityKg * 100), color: r.usedKg / r.capacityKg >= .85 ? COL.warn : COL.s3 })), { max: 100, unit: '%', marker: 85 })}<div class="note">Black mark: 85% warning level (BR-27).</div></div>`, 'Share of capacity')}
+  </div>
+  <div class="cols">
+    ${panel('Room temperatures', `<div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${active.map(r => `<div><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${r.id}</b><span class="t-${r.tempStatus}">${r.lastTemp} °C</span></div>${lineChart(hist(r), { warning: r.warning, critical: r.critical, h: 70, color: r.tempStatus === 'Normal' ? COL.s1 : r.tempStatus === 'Warning' ? '#d98a00' : COL.bad })}</div>`).join('')}</div>`, 'Last 12 readings with warning and critical limits')}
+    ${panel('Spending against budget', `<div class="body">${hbars([{ label: 'Committed', value: S.spend.committed / 1e6, text: 'BDT ' + (S.spend.committed / 1e6).toFixed(2) + 'M', color: COL.s1 }, { label: 'Paid', value: S.spend.paid / 1e6, text: 'BDT ' + (S.spend.paid / 1e6).toFixed(2) + 'M', color: COL.s3 }], { max: S.spend.budget / 1e6, marker: S.spend.budget / 1e6 })}
+      <div class="note">Monthly budget BDT ${(S.spend.budget / 1e6).toFixed(1)}M (black mark).</div>
+      <div style="margin-top:14px">${hbars([{ label: 'Raw shrimp', value: 2.9 }, { label: 'Packaging', value: 0.52 }, { label: 'Spare parts', value: 0.38 }, { label: 'Fuel', value: 0.24 }, { label: 'Chemicals', value: 0.16 }].map(i => ({ ...i, text: 'BDT ' + i.value + 'M', color: COL.s2 })))}</div></div>`, 'Month to date')}
+  </div>
+  ${panel('Buyer orders', table(['Order', 'Buyer', 'Product', 'Shipped / ordered', 'Ship by', 'Status', 'Risk'],
+    S.orders.map(o => [`<b>${o.id}</b>`, o.buyer, o.product, `${fmt(o.shippedKg)} / ${fmt(o.kg)} kg`, o.shipBy, badge(o.status), o.risk ? `<span class="warn">${o.risk}</span>` : '<span class="muted">On track</span>'])), `${S.orders.length} open`)}
+  <div class="cols">
+    ${panel('Cold rooms needing attention', roomsBad.length ? table(['Room', 'Site', 'Temperature', 'Status', 'Occupancy'],
+      roomsBad.map(r => [`<b>${r.id}</b>`, r.site, r.lastTemp + ' °C', badge(r.tempStatus), `${Math.round(r.usedKg / r.capacityKg * 100)}% ${r.occStatus === 'Available' ? '' : badge(r.occStatus)}`])) : '<div class="body muted">All rooms within limits.</div>')}
+    ${panel('Waiting for approval', table(['Ref', 'Item', 'Value (BDT)', 'Waiting', 'Approver'],
+      S.approvals.map(a => [`<b>${a.id}</b>`, a.item, fmt(a.bdt), a.waitingHrs > 24 ? `<span class="bad">${a.waitingHrs} h</span>` : a.waitingHrs + ' h', a.approver])))}
+  </div>
+  ${S.requirements.length ? panel('Raw-material requirements sent to procurement', table(['Order', 'Grade', 'Shortfall (finished)', 'Raw shrimp needed'], S.requirements.map(r => [r.order, r.grade, fmt(r.shortfallKg) + ' kg', fmt(r.rawNeededKg) + ' kg'])), 'At 65% standard yield') : ''}
+  ${S.alerts.length ? panel('Recent alerts', table(['Time', 'Alert', 'Notified'], S.alerts.slice().reverse().slice(0, 8).map(a => [a.time, a.text, `<span class="muted">${a.to}</span>`]))) : ''}`;
+}
+
+// ---------- Buyer orders ----------
+const SAMPLE_EMAIL = `Subject: PO NB-2026-118 – Black Tiger HLSO
+
+Dear Sundarban Blue team,
+
+Please find our purchase order PO NB-2026-118 for 18 tonnes of Black Tiger shrimp (Penaeus monodon), headless shell-on (HLSO), block frozen 6 x 2 kg, 20% glaze, packed in our own branded cartons (Noordzee Select).
+
+Size grades: 16/20, 21/25 and 26/30, equal quantities.
+Shipment in two lots: first lot by 15 January 2027, second lot by 29 January 2027, CFR Antwerp.
+
+Kind regards,
+Pieter Claes
+Noordzee Seafood Import BV, Belgium`;
+
+let parsed = null;
+function orderView() {
+  return `<p class="lead">Import a purchase order from the buyer's email. The AI reads the email and prepares the order; check it, then confirm to reserve stock and send any shortfall to procurement.</p>
+  <div class="cols">
+    ${panel('1. Buyer email', `<label>Paste the email</label><textarea id="email">${SAMPLE_EMAIL}</textarea>
+      <button class="btn" id="parseBtn" onclick="parsePO()">Read email with AI</button><div class="note" id="src"></div>`, '', true)}
+    ${panel('2. Check the order', `<div id="draft">${parsed ? draftHtml() : '<div class="muted">The order details will appear here.</div>'}</div>`, '', true)}
+  </div><div id="result"></div>
+  ${panel('All orders', table(['Order', 'Buyer', 'Product', 'Quantity', 'Ship by', 'Status'], S.orders.slice().reverse().map(o => [`<b>${o.id}</b>`, o.buyer, o.product, fmt(o.kg) + ' kg', o.shipBy, badge(o.status)])))}`;
+}
+async function parsePO() {
+  const b = $('#parseBtn'); b.disabled = true; b.textContent = 'Reading email...';
+  try {
+    const r = await fetch('/api/ai/parse-po', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#email').value }) }).then(r => r.json());
+    if (r.error) throw new Error(r.error);
+    parsed = r.data; $('#draft').innerHTML = draftHtml(); $('#src').textContent = 'Read by: ' + r.source;
+  } catch (e) { $('#src').innerHTML = `<span class="bad">${e.message}</span>`; }
+  b.disabled = false; b.textContent = 'Read email with AI';
+}
+function draftHtml() {
+  const p = parsed, esc = v => String(v ?? '').replace(/"/g, '&quot;');
+  return `<div class="row"><div><label>Buyer</label><input id="d-buyer" value="${esc(p.buyer)}"></div><div><label>Country</label><input id="d-country" value="${esc(p.country)}"></div></div>
+    <div class="row"><div><label>Buyer PO number</label><input id="d-po" value="${esc(p.buyerPo)}"></div><div><label>Species</label><input id="d-species" value="${esc(p.species)}"></div></div>
+    <div class="row"><div><label>Product form</label><input id="d-form" value="${esc(p.form)}"></div><div><label>Freezing / glaze</label><input value="${esc(p.freezing)} / ${p.glazePct ?? '-'}%" disabled></div></div>
+    <label>Packaging</label><input value="${esc(p.branding)}" disabled>
+    <label>Order lines</label><div class="panel" style="margin:0">${table(['Size grade', 'Quantity (kg)'], (p.lines || []).map((l, i) => [l.grade, `<input id="d-kg-${i}" value="${l.kg}">`]))}</div>
+    <label>Shipment lots</label><div class="panel" style="margin:0">${table(['Lot', 'Quantity (kg)', 'Ship by'], (p.lots || []).map(l => [l.lot, fmt(l.kg), l.shipBy || '<span class="warn">To confirm</span>']))}</div>
+    ${(p.missing || []).length ? `<div class="callout"><b>Confirm with the buyer:</b> ${p.missing.join('; ')}</div>` : ''}
+    <button class="btn" onclick="confirmOrder()">Confirm order and check stock</button>`;
+}
+function confirmOrder() {
+  const p = parsed, id = 'SO-' + (2412 + S.orders.length);
+  const lines = p.lines.map((l, i) => ({ grade: l.grade, form: ($('#d-form').value || 'HLSO').toUpperCase(), kg: Number($('#d-kg-' + i).value) || 0 }));
+  const checked = Rules.stockCheck(lines, S.freeStock);
+  const total = lines.reduce((a, l) => a + l.kg, 0), short = checked.reduce((a, l) => a + l.shortfallKg, 0);
+  checked.forEach(l => {
+    if (l.allocatedKg) S.freeStock.find(s => s.grade === l.grade && s.form === l.form).kg -= l.allocatedKg;
+    if (l.shortfallKg) S.requirements.push({ order: id, grade: l.grade, shortfallKg: l.shortfallKg, rawNeededKg: l.rawNeededKg });
+  });
+  const shipBy = (p.lots || []).map(l => l.shipBy).filter(Boolean).sort()[0] || 'To confirm';
+  S.orders.push({ id, buyer: `${$('#d-buyer').value} (${$('#d-country').value})`, product: `${$('#d-species').value} ${$('#d-form').value}, ${lines.length} grades`, kg: total, shippedKg: 0, shipBy, status: short ? 'Awaiting Raw Material' : 'Confirmed', risk: null });
+  if (short) alert_(`Raw-material requirement for ${id}: ${fmt(checked.reduce((a, l) => a + l.rawNeededKg, 0))} kg`, 'Procurement Manager');
+  save(); parsed = null; render();
+  $('#result').innerHTML = panel(`Order ${id} confirmed: stock check`, table(['Size grade', 'Ordered', 'Reserved from stock', 'Shortfall', 'Raw shrimp to buy'],
+    checked.map(l => [l.grade, fmt(l.kg) + ' kg', fmt(l.allocatedKg) + ' kg', l.shortfallKg ? `<span class="warn">${fmt(l.shortfallKg)} kg</span>` : '0 kg', fmt(l.rawNeededKg) + ' kg'])),
+    short ? 'Shortfall sent to procurement; status Awaiting Raw Material' : 'Fully covered from stock');
+}
+
+// ---------- Receiving & QC ----------
+function receivingView() {
+  return `<p class="lead">Record each lot as the truck arrives. The system checks temperature, weight against the collection slip and the laboratory result, then decides the lot status and the weight to pay.</p>
+  ${panel('Record an arriving lot', `<div class="row">
+    <div><label>Vendor</label><select id="r-vendor">${S.vendors.map(v => `<option value="${v.id}">${v.name} (${v.type})</option>`).join('')}</select></div>
+    <div><label>Source farm</label><input id="r-farm" value="F-118 (Paikgacha)"></div>
+    <div><label>Catch date</label><input id="r-catch" type="date" value="${today}"></div>
+    <div><label>Collection weight (kg)</label><input id="r-ckg" type="number" value="2000"></div>
+    <div><label>Factory weight (kg)</label><input id="r-fkg" type="number" value="1930"></div>
+    <div><label>Core temperature (°C)</label><input id="r-temp" type="number" step="0.1" value="3.5"></div>
+    <div><label>Antibiotic residue test</label><select id="r-lab"><option>Pending</option><option>Pass</option><option>Fail</option></select></div>
+  </div><button class="btn" onclick="receiveLot()">Record lot</button><div id="r-out"></div>`, '', true)}
+  ${panel('Lots received', table(['Lot', 'Vendor', 'Farm / catch date', 'Collection / factory', 'Temp', 'Lab', 'Status', 'Notes'],
+    S.lots.slice().reverse().map(l => [`<b>${l.id}</b>`, vendorName(l.vendor), `${l.farm || '<span class="bad">Missing</span>'}<br><span class="muted">${l.catchDate || '-'}</span>`, `${fmt(l.collectionKg)} / ${fmt(l.factoryKg)} kg`, l.tempC + ' °C', l.lab, badge(l.status), `<span class="muted">${l.flags.join('<br>')}</span>`])))}
+  ${panel('Vendor performance', table(['Vendor', 'Type', 'Lots', 'Rejected', 'Average weight loss', 'Rating'], S.vendors.map(v => {
+    const ls = S.lots.filter(l => l.vendor === v.id); if (!ls.length) return [v.name, v.type, 0, 0, '-', badge('-')];
+    const rej = ls.filter(l => l.status === 'Rejected').length;
+    const avg = ls.reduce((a, l) => a + (l.collectionKg - l.factoryKg) / l.collectionKg * 100, 0) / ls.length;
+    return [v.name, v.type, ls.length, rej, avg.toFixed(1) + '%', badge(rej >= 2 ? 'On Watch' : avg > 2 ? 'Short-weight Warning' : 'Good')];
+  })), 'Updated with every lot')}`;
+}
+function receiveLot() {
+  const lot = { id: 'L-' + (1001 + S.lots.length), vendor: $('#r-vendor').value, farm: $('#r-farm').value.trim(), catchDate: $('#r-catch').value,
+    collectionKg: +$('#r-ckg').value, factoryKg: +$('#r-fkg').value, tempC: +$('#r-temp').value, lab: $('#r-lab').value };
+  const d = Rules.receivingDecision(lot);
+  Object.assign(lot, { status: d.status, flags: d.flags, room: d.status === 'Rejected' ? '-' : 'CS2-R1' });
+  S.lots.push(lot);
+  if (d.status === 'Rejected') alert_(`Lot ${lot.id} rejected (${vendorName(lot.vendor)})`, 'QC Manager, Procurement Manager, vendor by SMS');
+  if (d.flags.some(f => f.startsWith('Short'))) alert_(`Short weight on ${lot.id}: ${d.variancePct}%`, 'Procurement Manager');
+  if (d.status !== 'Rejected') S.rooms.find(r => r.id === 'CS2-R1').usedKg += lot.factoryKg;
+  save(); render();
+  $('#r-out').innerHTML = `<div class="callout"><b>${lot.id}:</b> ${badge(d.status)} &nbsp; Weight loss ${d.variancePct}% · Payable weight ${fmt(d.payableKg)} kg${d.flags.length ? '<br>' + d.flags.join('<br>') : ''}</div>`;
+}
+
+// ---------- Cold rooms ----------
+function roomsView() {
+  return `<p class="lead">Live temperature and space for every room across all cold stores. A reading outside the limits raises an alert to the Warehouse Manager and Maintenance; critical readings also go to the Managing Director.</p>
+  <div class="rooms">${S.rooms.map(r => r.inactive ? `<div class="room off"><div class="hd"><div><b>${r.id}</b><span>${r.site} · ${r.type}</span></div>${badge(r.tempStatus)}</div><div class="temp" style="color:#98a2b3">—</div><div class="note">Capacity ${fmt(r.capacityKg / 1000)} t · opens when commissioned. Added by configuration, no code change.</div></div>` : `
+    <div class="room"><div class="hd"><div><b>${r.id}</b><span>${r.site} · ${r.type}</span></div><span class="${r.tempStatus === 'Critical' ? 'crit-pulse' : ''}">${badge(r.tempStatus)}</span></div>
+      <div class="temp t-${r.tempStatus}">${r.lastTemp} °C <small>limits ${r.warning} / ${r.critical} °C</small></div>
+      ${lineChart(hist(r), { warning: r.warning, critical: r.critical, color: r.tempStatus === 'Normal' ? COL.s1 : r.tempStatus === 'Warning' ? '#d98a00' : COL.bad })}
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px"><span>Occupancy ${fmt(r.usedKg / 1000, 1)} / ${fmt(r.capacityKg / 1000)} t</span><b style="color:var(--ink)">${Math.round(r.usedKg / r.capacityKg * 100)}%</b></div>
+      <div class="hb" style="grid-template-columns:1fr;margin:4px 0 0"><div class="track"><div class="fill" style="width:${Math.min(100, r.usedKg / r.capacityKg * 100)}%;background:${r.usedKg / r.capacityKg >= .85 ? COL.warn : COL.s3}"></div><div class="mark" style="left:85%"></div></div></div>
+      <div class="foot"><input id="t-${r.id}" type="number" step="0.1" placeholder="New reading °C" onkeydown="if(event.key==='Enter')reading('${r.id}')"><button class="btn" onclick="reading('${r.id}')">Save reading</button></div></div>`).join('')}</div>
+  ${panel('All rooms', table(['Room', 'Site', 'Type', 'Temperature', 'Limits (warning / critical)', 'Status', 'Occupancy', 'New reading'],
+    S.rooms.map(r => [`<b>${r.id}</b>`, r.site, r.type, r.lastTemp === null ? '-' : r.lastTemp + ' °C', `above ${r.warning} / above ${r.critical} °C`, badge(r.tempStatus),
+      r.inactive ? '<span class="muted">-</span>' : `${Math.round(r.usedKg / r.capacityKg * 100)}% ${r.occStatus === 'Available' ? '' : badge(r.occStatus)}<div class="bar"><i style="width:${Math.min(100, r.usedKg / r.capacityKg * 100)}%"></i></div>`,
+      r.inactive ? '<span class="muted">Opens on commissioning</span>' : `<span class="muted">Enter on the card above</span>`])), `${S.rooms.length} rooms, 4 sites`)}`;
+}
+function reading(id) {
+  const r = S.rooms.find(x => x.id === id), v = parseFloat($('#t-' + id).value);
+  if (isNaN(v)) return;
+  hist(r); r.lastTemp = v; r.hist = r.hist.concat(v).slice(-24); const st = Rules.roomTempStatus(r, v);
+  if (st !== 'Normal') alert_(`${st} temperature in ${id}: ${v} °C`, st === 'Critical' ? 'Warehouse Manager, Maintenance, QC Manager, Managing Director (SMS)' : 'Warehouse Manager, Maintenance');
+  save(); render();
+}
+
+// ---------- Traceability ----------
+function traceView() {
+  return `<p class="lead">Scan or type a carton number to trace it back through production to the vendor, the farm and the catch date.</p>
+  ${panel('Trace a carton', `<div class="row" style="grid-template-columns: 1fr auto; align-items:end"><div><label>Carton number</label><input id="cid" value="C-2401-0007"></div><button class="btn" style="margin:0" onclick="trace()">Trace</button></div><div id="trace"></div>`, '', true)}`;
+}
+function trace() {
+  const t0 = performance.now(), c = S.cartons.find(x => x.id === $('#cid').value.trim());
+  if (!c) { $('#trace').innerHTML = '<p class="bad">No carton found with that number.</p>'; return; }
+  const b = S.batches.find(x => x.id === c.batch), o = S.orders.find(x => x.id === b.order);
+  const lots = b.lots.map(id => S.lots.find(l => l.id === id));
+  $('#trace').innerHTML = `<div class="chain" style="margin-top:18px">
+    <div class="step"><div class="h">Carton</div><b>${c.id}</b> · net ${c.netKg} kg · shipped in ${c.shipment}</div>
+    <div class="step"><div class="h">Buyer order</div><b>${o.id}</b> · ${o.buyer}</div>
+    <div class="step"><div class="h">Production batch</div><b>${b.id}</b> · ${b.product}<br>Produced ${b.date}, shift ${b.shift} · work order ${b.workOrder} · yield ${b.yieldPct}% against ${b.stdYield}% standard · QC ${b.qc}</div>
+    ${lots.map(l => `<div class="step"><div class="h">Raw-material lot</div><b>${l.id}</b> · ${vendorName(l.vendor)}<br><b>Farm ${l.farm} · caught ${l.catchDate}</b><br>Received ${fmt(l.factoryKg)} kg at ${l.tempC} °C · antibiotic test ${l.lab} · stored in ${l.room}</div>`).join('')}
+  </div><div class="note">Trace completed in ${Math.max(1, Math.round(performance.now() - t0))} ms.</div>`;
+}
+
+// ---------- Ask AI ----------
+const QUESTIONS = ['What needs my attention today?', 'Which cold rooms have a problem?', 'Which vendors are giving short weight?', 'Which orders are at risk and why?'];
+function askView() {
+  return `<p class="lead">Ask about orders, stock, cold rooms, vendors or approvals in plain words. Answers come from the system's current data, using an AI model that runs on this computer, so no data leaves the company.</p>
+  ${panel('Ask a question', `<label>Your question</label><input id="q" value="${QUESTIONS[0]}" onkeydown="if(event.key==='Enter')ask()">
+    <div class="chips">${QUESTIONS.map(q => `<button onclick="$('#q').value='${q}';ask()">${q}</button>`).join('')}</div>
+    <button class="btn" id="askBtn" onclick="ask()">Ask</button><div class="answer" id="ans"><span class="muted">The answer will appear here.</span></div><div class="note" id="asrc"></div>`, '', true)}`;
+}
+async function ask() {
+  const b = $('#askBtn'); b.disabled = true; $('#ans').textContent = 'Working on it...'; $('#asrc').textContent = '';
+  const { vendors, rooms, lots, orders, approvals, requirements, spend, alerts, freeStock } = S;
+  const r = await fetch('/api/ai/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: $('#q').value, state: { today, vendors, rooms, lots, orders, approvals, requirements, spend, alerts, freeStock } }) }).then(r => r.json()).catch(e => ({ answer: e.message, source: 'error' }));
+  $('#ans').textContent = r.answer || r.error || ''; $('#asrc').textContent = 'Answered by: ' + r.source;
+  b.disabled = false;
+}
+
+render();
+</script>
+</body>
+</html>

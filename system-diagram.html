@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sundarban Blue Seafoods – System Overview</title>
+<style>
+  @page { size: 420mm 297mm; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; zoom: 1.17; width: calc(420mm / 1.17); height: calc(297mm / 1.17); padding: 10mm 12mm; font: 9.5pt/1.32 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #101828; background: #fff; overflow: hidden; }
+  h1 { margin: 0; font-size: 20pt; letter-spacing: -.01em; } .sub { color: #667085; font-size: 10pt; margin-top: 2px; }
+  .head { display: flex; justify-content: space-between; align-items: end; border-bottom: 2px solid #0c2340; padding-bottom: 6px; margin-bottom: 8px; }
+  .head .meta { text-align: right; color: #667085; font-size: 8.5pt; }
+  .sec { font-size: 8pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1f6fd1; margin: 7px 0 4px; }
+  .row { display: flex; gap: 6px; align-items: stretch; }
+  .box { border: 1.2px solid #d0d5dd; border-radius: 7px; padding: 5px 7px; background: #fff; flex: 1; }
+  .box b { display: block; font-size: 9.5pt; } .box span { color: #475467; font-size: 8pt; display: block; }
+  .ext { background: #f2f4f7; border-style: dashed; }
+  .role { background: #eef5fd; border-color: #b9d3f2; text-align: center; }
+  .role b { font-size: 8.6pt; } .role span { font-size: 7.3pt; }
+  /* main flow */
+  .flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0 16px; position: relative; }
+  .step { position: relative; border: 1.5px solid #257de0; background: #f5f9ff; border-radius: 8px; padding: 6px 8px 7px; }
+  .step .n { position: absolute; top: -8px; left: 8px; background: #257de0; color: #fff; font-size: 7.5pt; font-weight: 700; border-radius: 9px; padding: 0 6px; }
+  .step b { display: block; font-size: 10pt; margin-top: 2px; } .step .dept { color: #1f6fd1; font-size: 7.6pt; font-weight: 600; }
+  .step ul { margin: 3px 0 0; padding-left: 12px; font-size: 7.9pt; color: #344054; } .step li { margin: 1px 0; }
+  .step:not(.last):after { content: ""; position: absolute; right: -14px; top: 50%; width: 10px; height: 0; border-top: 2px solid #257de0; }
+  .step:not(.last):before { content: ""; position: absolute; right: -16px; top: calc(50% - 4px); border: 5px solid transparent; border-left: 6px solid #257de0; border-right: 0; }
+  .ai { border-color: #6a4ce2; background: #f6f3ff; } .ai .n { background: #6a4ce2; } .ai .dept { color: #6a4ce2; }
+  .ai:not(.last):after { border-top-color: #257de0; }
+  .exc { margin-top: 5px; border-left: 3px solid #dc3c3d; background: #fdf2f2; border-radius: 0 5px 5px 0; padding: 3px 6px; font-size: 7.6pt; color: #7a1d1d; }
+  .exc b { color: #b42318; font-size: 7.6pt; display: inline; }
+  .ret { text-align: center; font-size: 8pt; color: #b42318; margin: 4px 0 0; font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .cross { background: #ecfdf6; border-color: #9fe3c9; } .cross b { color: #05603a; }
+  .sup { background: #fffaf0; border-color: #f4d58d; } .sup b { color: #8a5a00; }
+  .pill { display: inline-block; border-radius: 9px; padding: 0 6px; font-size: 7.3pt; font-weight: 600; margin: 1px 2px 1px 0; background: #eef1f5; color: #344054; }
+  .p1 { background: #e7f4ec; color: #1d6b3b; } .p2 { background: #fff3d6; color: #8a5a00; } .p3 { background: #f1ecff; color: #5538c8; }
+  .arch { display: grid; grid-template-columns: 1fr 26px 1.2fr 26px 1.3fr; align-items: center; }
+  .arr { text-align: center; color: #98a2b3; font-size: 16pt; }
+  .stack { display: flex; flex-direction: column; gap: 5px; }
+  .life { font-size: 8pt; color: #344054; margin: 2px 0 5px; } .life i { font-style: normal; color: #98a2b3; padding: 0 2px; }
+  .life b { display: inline; font-weight: 650; color: #101828; }
+  table { border-collapse: collapse; width: 100%; font-size: 7.6pt; } th, td { border: 1px solid #e4e7ec; padding: 2px 4px; text-align: center; }
+  th { background: #f9fafb; font-weight: 650; } td:first-child, th:first-child { text-align: left; font-weight: 600; white-space: nowrap; }
+  .y { color: #067a17; font-weight: 700; } .a { color: #6a4ce2; font-weight: 700; } .v { color: #667085; }
+  .legend { display: flex; gap: 14px; font-size: 7.8pt; color: #475467; margin-top: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1.5px solid; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div><h1>Sundarban Blue Seafoods Ltd. — Integrated Operations System</h1>
+      <div class="sub">One system from the buyer's purchase order to shipment and payment: every lot, batch and carton linked so any carton traces to its farm and catch date.</div></div>
+    <div class="meta">System overview diagram · companion to the BRD v1.0<br>Khulna, Bangladesh · 3 cold stores + Dumuria (4th, by configuration)</div>
+  </div>
+
+  <div class="sec">Who uses it &nbsp;·&nbsp; internal roles and outside parties</div>
+  <div class="row">
+    <div class="box role"><b>Managing Director</b><span>Dashboard, final approvals</span></div>
+    <div class="box role"><b>Director</b><span>Mid-level approvals</span></div>
+    <div class="box role"><b>Sales</b><span>Orders, buyers</span></div>
+    <div class="box role"><b>Procurement</b><span>Vendors, bookings</span></div>
+    <div class="box role"><b>Collection staff</b><span>Mobile, offline</span></div>
+    <div class="box role"><b>QC &amp; Lab</b><span>Inspect, test, release</span></div>
+    <div class="box role"><b>Warehouse</b><span>Rooms, temperature</span></div>
+    <div class="box role"><b>Production</b><span>Work orders, yield</span></div>
+    <div class="box role"><b>Packaging</b><span>Cartons, labels</span></div>
+    <div class="box role"><b>Logistics</b><span>Containers, documents</span></div>
+    <div class="box role"><b>Accounts</b><span>Payables, receivables</span></div>
+    <div class="box role"><b>HR · Dept heads</b><span>Staff, requisitions</span></div>
+    <div class="box ext"><b>Buyers</b><span>EU · Japan · USA</span></div>
+    <div class="box ext"><b>Vendors</b><span>Depots, agents, farms</span></div>
+    <div class="box ext"><b>Port &amp; inspectors</b><span>Chattogram, EU audit</span></div>
+  </div>
+
+  <div class="sec">Core flow &nbsp;·&nbsp; how one buyer order moves through the business (example: Belgian importer, 18 t Black Tiger HLSO, 3 grades, 2 lots)</div>
+  <div class="flow">
+    <div class="step ai"><span class="n">1</span><span class="dept">SALES + AI</span><b>Buyer order</b>
+      <ul><li>AI reads the PO email and drafts the order; each field shows its source text</li><li>Credit, buyer status and approved spec checked</li><li>Price vs floor → approval route</li></ul>
+      <div class="exc"><b>Price below floor:</b> Director (≤5%) or MD (&gt;5%) approves; rejected → renegotiate or Declined</div>
+      <div class="exc"><b>Overdue &gt;30 days:</b> order On Hold</div></div>
+    <div class="step"><span class="n">2</span><span class="dept">SALES</span><b>Stock check</b>
+      <ul><li>Match released stock by species, form, grade, freezing, brand, age</li><li>Reserve what matches</li><li>Shortfall → raw kg at standard yield (HLSO 65%)</li></ul>
+      <div class="exc"><b>Short stock:</b> raw-material requirement with required-by date goes to procurement</div></div>
+    <div class="step"><span class="n">3</span><span class="dept">PROCUREMENT · COLLECTION</span><b>Book &amp; collect</b>
+      <ul><li>Book approved vendors per grade at agreed price</li><li>Weigh, ice, tag crates (vendor, farm, catch date)</li><li>Truck to factory; SMS slip to vendor</li></ul>
+      <div class="exc"><b>&gt;3% above price band or &gt;BDT 2M:</b> Director; &gt;5M: MD</div></div>
+    <div class="step"><span class="n">4</span><span class="dept">QC + LAB</span><b>Receive &amp; inspect</b>
+      <ul><li>Factory weight vs collection weight (&gt;2% = short weight)</li><li>Freshness + core temp (≤4 °C)</li><li>Antibiotic residue test; Quarantine until result</li></ul>
+      <div class="exc"><b>Fail:</b> lot Rejected, not paid, returned; vendor On Watch / Suspended; balance re-booked</div></div>
+    <div class="step"><span class="n">5</span><span class="dept">WAREHOUSE</span><b>Cold storage</b>
+      <ul><li>Put-away to a room with space (block at 100%, warn 85%)</li><li>Temperature readings vs limits; trend forecast</li><li>Issue oldest first; quarantine kept apart</li></ul>
+      <div class="exc"><b>Critical excursion:</b> room product On Hold; incident until QC decides</div></div>
+    <div class="step"><span class="n">6</span><span class="dept">PRODUCTION · PACKAGING · QC</span><b>Process &amp; pack</b>
+      <ul><li>Work order per grade: wash, grade, behead, soak, freeze, glaze</li><li>Weight + yield per step vs standard</li><li>Buyer cartons, labels, unique carton IDs; final QC release</li></ul>
+      <div class="exc"><b>Yield &gt;2 pts below standard:</b> reason required; glaze/net weight off spec → hold</div></div>
+    <div class="step last"><span class="n">7</span><span class="dept">LOGISTICS · ACCOUNTS</span><b>Ship &amp; get paid</b>
+      <ul><li>Reefer container booked, inspected ≤ −18 °C</li><li>Cartons stuffed by scan; documents checklist</li><li>Shipment notice to buyer; invoice; payment closes order</li></ul>
+      <div class="exc"><b>Short lot:</b> ships only with buyer's written consent; balance in next shipment</div></div>
+  </div>
+  <div class="ret">↺ Any grade still short after production returns to step 2 · a lab failure found after processing holds every batch and carton made from that lot</div>
+
+  <div class="grid2" style="margin-top:4px">
+    <div>
+      <div class="sec">Runs across every step</div>
+      <div class="grid3">
+        <div class="box cross"><b>Traceability &amp; recall</b><span>Carton → pallet → batch → work order → raw lots → vendor → farm → catch date, in under 5 minutes. Forward trace from a lot to buyers; one-click hold; quarterly mock recall.</span></div>
+        <div class="box cross"><b>Alerts &amp; approvals inbox</b><span>In-system, email, SMS. Temperature, rejections, short weight, late orders, pending approvals; escalation when not acknowledged.</span></div>
+        <div class="box cross"><b>MD dashboard &amp; reports</b><span>Orders on track / at risk / late, what is stuck, stock, cold rooms, yield, worst vendors, spend vs budget. Drill-down; PDF/Excel; board, buyer, audit packs.</span></div>
+        <div class="box cross"><b>Ask AI</b><span>Plain-language questions about orders, stock and rooms, answered from system data with record IDs, limited to the user's role.</span></div>
+        <div class="box cross"><b>Audit log &amp; security</b><span>Who changed what, when; role-based access by site and department; QC decisions only by QC Manager.</span></div>
+        <div class="box cross"><b>Administration</b><span>Users and roles, sites and rooms (Dumuria added by setup), approval limits, standard yields, price lists, master data.</span></div>
+      </div>
+      <div class="sec">Supporting processes</div>
+      <div class="grid3">
+        <div class="box sup"><b>General purchasing</b><span>Requisition → approval by value (≤50k dept head, ≤500k Director, &gt;500k MD) → quotes → PO → goods receipt → requester notified.</span></div>
+        <div class="box sup"><b>Accounts</b><span>Vendor payable on factory net accepted weight; buyer invoices per shipment; ageing; payment batch approval.</span></div>
+        <div class="box sup"><b>Tasks · HR · Maintenance</b><span>Shift tasks with owner and due time (replaces WhatsApp), staff and health certificates, freezer and generator jobs.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec">Record lifecycles</div>
+      <div class="life"><b>Buyer order:</b> Received <i>→</i> Under Review <i>→</i> Pending Approval <i>→</i> Confirmed <i>→</i> Awaiting Raw Material <i>→</i> In Production <i>→</i> Ready to Ship <i>→</i> Partially Shipped <i>→</i> Shipped <i>→</i> Completed &nbsp;<span style="color:#b42318">(On Hold · Declined · Cancelled)</span></div>
+      <div class="life"><b>Raw lot:</b> Booked <i>→</i> Collected <i>→</i> Quarantine <i>→</i> Accepted / Accept with downgrade <i>→</i> Issued &nbsp;<span style="color:#b42318">(Rejected → Returned)</span></div>
+      <div class="life"><b>Batch / carton:</b> Packing <i>→</i> Awaiting final QC <i>→</i> Released <i>→</i> Allocated <i>→</i> Stuffed <i>→</i> Shipped &nbsp;<span style="color:#b42318">(On Hold)</span></div>
+      <div class="sec">How it is built (prototype)</div>
+      <div class="arch">
+        <div class="stack"><div class="box"><b>Browser</b><span>Office PC, factory tablet, phone; light / dark mode</span></div></div>
+        <div class="arr">→</div>
+        <div class="stack"><div class="box"><b>Node.js server</b><span>Pages + AI endpoints</span></div><div class="box"><b>Business-rules engine</b><span>23 BRD rules (approvals, QC, cold chain, yield, shipping), shared by screens and automated tests</span></div></div>
+        <div class="arr">→</div>
+        <div class="stack"><div class="box" style="border-color:#c4b5fd;background:#f6f3ff"><b>Claude (cloud AI)</b><span>Reads buyer PO emails into draft orders</span></div><div class="box" style="border-color:#c4b5fd;background:#f6f3ff"><b>Local AI (Ollama, on site)</b><span>Ask AI; email fallback; data stays in company</span></div><div class="box"><b>Rule-based fallback</b><span>Works with no AI available</span></div></div>
+      </div>
+      <div class="sec">Releases</div>
+      <div style="font-size:8pt"><span class="pill p1">Release 1 · MVP</span> orders, vendors, procurement, QC &amp; lab, cold storage, manual temperatures, production &amp; yield, packaging, traceability, logistics, purchasing, alerts, MD dashboard, AI order drafting
+        <br><span class="pill p2">Release 2</span> sensor feed, accounts, tasks, HR, maintenance, board/buyer/audit packs, AI vendor &amp; temperature risk
+        &nbsp;<span class="pill p3">Release 3</span> buyer &amp; vendor portals, forecasting, accounting integration, Ask AI</div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="border-color:#257de0;background:#f5f9ff"></i>Core process step</span>
+    <span><i style="border-color:#6a4ce2;background:#f6f3ff"></i>AI-assisted step</span>
+    <span><i style="border-color:#dc3c3d;background:#fdf2f2"></i>Exception / check that can fail</span>
+    <span><i style="border-color:#9fe3c9;background:#ecfdf6"></i>Cross-cutting capability</span>
+    <span><i style="border-color:#f4d58d;background:#fffaf0"></i>Supporting process</span>
+    <span><i style="border-color:#98a2b3;background:#f2f4f7;border-style:dashed"></i>Outside party</span>
+  </div>
+</body>
+</html>
